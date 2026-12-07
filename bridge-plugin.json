@@ -1,0 +1,169 @@
+{
+  "id": "gemini-agy-proxy",
+  "name": "Gemini AGY 反代",
+  "version": "1.0.0",
+  "description": "纯净独立版 Gemini 网页版反代：内置本机代理 SSRF 误报修复，专用于将 gemini.google.com 订阅额度稳定接入 Antigravity（AGY）模型列表，支持多账号轮询与 Cookie 自动续期。",
+  "author": "ip2867",
+  "category": "third-party",
+  "entry": "index.mjs",
+  "engines": {
+    "bridge": ">=7.05",
+    "pluginApi": 3
+  },
+  "permissions": [
+    "models",
+    "process",
+    "network",
+    "routes",
+    "notify"
+  ],
+  "ui": {
+    "panel": {
+      "page": "web/index.html",
+      "title": "Gemini AGY 反代",
+      "icon": "plugin"
+    },
+    "who": "host"
+  },
+  "config": {
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "options": "plugin"
+      },
+      "default": [
+        "agy"
+      ],
+      "max": 4,
+      "section": "提供给",
+      "label": "哪些 agent 能用",
+      "desc": "勾上的 agent 模型列表里会出现本反代服务（默认勾选 Antigravity）。",
+      "widget": "checks"
+    },
+    "members": {
+      "type": "boolean",
+      "default": false,
+      "section": "提供给",
+      "label": "成员也能用",
+      "desc": "多用户服务端上允许成员共用这些模型。"
+    },
+    "name": {
+      "type": "string",
+      "default": "Gemini 网页版 (AGY)",
+      "max": 40,
+      "section": "提供给",
+      "label": "在模型列表里的名字"
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "options": "plugin"
+      },
+      "default": [],
+      "max": 40,
+      "section": "提供给",
+      "label": "列出哪些模型",
+      "desc": "都不勾 = 列出账号真实可用模型（自动排除网页端异常型号）。",
+      "widget": "checks"
+    },
+    "defaultModel": {
+      "type": "string",
+      "options": "plugin",
+      "default": "",
+      "section": "提供给",
+      "label": "默认模型",
+      "desc": "不选 = 优先使用 Gemini 4 Argon / Pro。"
+    },
+    "deepThinking": {
+      "type": "boolean",
+      "default": false,
+      "section": "提供给",
+      "label": "默认开深度思考",
+      "desc": "把推理强度默认设为深度思考。"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        {
+          "value": "managed",
+          "label": "由 bridge 拉起"
+        },
+        {
+          "value": "external",
+          "label": "已经在跑"
+        }
+      ],
+      "default": "managed",
+      "widget": "segmented",
+      "section": "运行方式",
+      "label": "反代服务"
+    },
+    "python": {
+      "type": "string",
+      "default": "python",
+      "when": {
+        "mode": "managed"
+      },
+      "section": "运行方式",
+      "label": "Python",
+      "desc": "Python 3.10+ 命令或路径（已有环境时自动复用）。"
+    },
+    "port": {
+      "type": "integer",
+      "default": 8786,
+      "min": 1024,
+      "max": 65535,
+      "when": {
+        "mode": "managed"
+      },
+      "section": "运行方式",
+      "label": "端口",
+      "desc": "只监听 127.0.0.1（默认 8786，与 Gemini Studio 隔离）。"
+    },
+    "externalUrl": {
+      "type": "string",
+      "default": "http://127.0.0.1:8786",
+      "pattern": "^https?://",
+      "when": {
+        "mode": "external"
+      },
+      "section": "运行方式",
+      "label": "反代地址"
+    },
+    "apiKey": {
+      "type": "string",
+      "secret": true,
+      "default": "",
+      "when": {
+        "mode": "external"
+      },
+      "section": "运行方式",
+      "label": "反代的 API Key"
+    },
+    "proxy": {
+      "type": "string",
+      "default": "",
+      "section": "网络",
+      "label": "访问 Google 用的代理",
+      "desc": "留空 = 自动沿用 bridge 出站代理（如 http://127.0.0.1:7890）。"
+    },
+    "cooldownSec": {
+      "type": "integer",
+      "default": 90,
+      "min": 0,
+      "max": 3600,
+      "section": "网络",
+      "label": "账号出错后冷却（秒）"
+    },
+    "requestTimeout": {
+      "type": "integer",
+      "default": 180,
+      "min": 30,
+      "max": 900,
+      "section": "网络",
+      "label": "单次请求超时（秒）"
+    }
+  }
+}
