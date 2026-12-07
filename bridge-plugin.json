@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "纯净独立版 Gemini 网页版反代：内置本机代理 SSRF 误报修复，专用于将 gemini.google.com 订阅额度稳定接入 Antigravity（AGY）模型列表，支持多账号轮询与 Cookie 自动续期。",
   "author": "ip2867",
+  "homepage": "https://github.com/ip2867/bridge-gemini-agy-proxy",
   "category": "third-party",
   "entry": "index.mjs",
   "engines": {
